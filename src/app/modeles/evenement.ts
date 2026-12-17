@@ -3,6 +3,7 @@ export interface Evenement{
     id:number;
     titre:string;
     description:string;
+    categorie: Categorie;
     club:string;
     date:Date;
     lieu:string;
