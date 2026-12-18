@@ -1,5 +1,5 @@
 import {Evenement} from "../modeles/evenement";
-export const Evenements: Evenement[]=[
+export const evenements: Evenement[]=[
     {
         id:1,
         titre:"Introduction à l'intelligence artificielle",
