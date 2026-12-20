@@ -1,0 +1,11 @@
+<header class="enTete">
+    <a routerLink="/evenements" class="logo">EventHub</a>
+    <nav>
+        <a routerLink="/evenements">Evénements</a> @if (user()) {
+        <a routerLink="/mes-reservations">Mes réservations</a> @if (user()?.role==='organisateur') {
+        <a routerLink="/organisateur/nouveau">Créer un événement</a> }
+        <span>Bienvenue {{user()?.nom}}</span>
+        <button (click)="deconnecter()">Déconnexion</button> } @else {
+        <a routerLink="/connexion">Connexion</a> }
+    </nav>
+</header>
