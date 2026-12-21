@@ -1,4 +1,4 @@
-<div class="carte">
+<div class="carte" [class.termine]="estTermine()">
     <div class="titre">
         <h3>{{evenement().titre}}</h3>
         <app-badge-categorie [cat]="evenement().categorie"></app-badge-categorie>
@@ -6,11 +6,17 @@
     <p>Club: {{evenement().club}}</p>
     <p>Date: {{evenement().date | date:'EEE dd MMM yyyy, HH:mm':'':'fr-FR'}}</p>
     <p>Lieu: {{evenement().lieu}}</p>
-    <p><strong>Places disponibles: </strong>{{evenement().capacite-evenement().placesReservees}}</p>
+    <p><strong>Places disponibles: 
+    </strong>{{evenement().capacite-evenement().placesReservees | etatPlaces}}</p>
     @if(evenement().gratuit){
     <p class="gratuit">Gratuit</p>
     }@else {
     <p class="payant">Payant</p>
-    }
-    <a [routerLink]="['/evenements', evenement().id]">Voir détails</a>
+    } @if(!estTermine()){
+    <a [routerLink]="['/evenements', evenement().id]">Voir détails</a> } @else {
+    <span class="lien-desactive">Voir détails</span> } @if(estTermine()){
+    <p class="termine"> Terminé</p>}
+
+
+    <button (click)="ajouterAuxFavoris()" [disabled]="estTermine()">Ajouter aux favoris</button>
 </div>
