@@ -1,1 +1,20 @@
-<p>detail works!</p>
+@if(evenement(); as event){
+<section class="detail">
+    <h1>{{event.titre}}</h1>
+    <p>{{event.description}}</p>
+    <p>Catégorie: {{event.categorie}}</p>
+    <p>Club: {{event.club}}</p>
+    <p>Date: {{event.date |date:'EEE dd MMM yyyy, HH:mm':'':'fr-FR' }}</p>
+    <p>Lieu: {{event.lieu}}</p>
+    <p>Capacité: {{event.capacite}}</p>
+    <p>Places réservées: {{event.placesReservees}}</p>
+    <p>Places disponible: {{event.capacite - event.placesReservees |etatPlaces}}</p>
+    <p>{{event.gratuit ? 'Gratuit':'Payant'}}</p>
+    @if(dejaInscrit()){
+    <p>Vous êtes déjà inscrit !</p>
+    }@else if(placesRestantes()>0 && !estTermine()){
+    <a [routerLink]="['/evenements', 'event.id', 'reserver']">Réserver</a> }
+</section>
+}@else{
+<p>Evénement introuvable</p>
+<a routerLink="/evenements">Retour à la liste</a> }

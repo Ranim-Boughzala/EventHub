@@ -20,14 +20,16 @@ export class Reservations {
     }
 
     //ajouter une réservation
-    ajouterReservation(res:reservation):void{
+    ajouterReservation(res:reservation):boolean{
       const evenement=this.evenements.trouver(res.evenementId);
-      if(evenement!=undefined){
+      if(evenement!==undefined){
       const placesDisp=evenement.capacite-evenement.placesReservees;
         if(res.nbPlaces>0 && res.nbPlaces<=placesDisp && !this.verifierReservation(res.email,res.evenementId)){
             this.listeReservations.update(liste=>[...liste,res]);   
             this.evenements.reserver(res.evenementId,res.nbPlaces);//màj des places de l'evenement
-    }}
+            return true;
+        }}
+        return false;
 }
 //annuler une réservation
     annulerReservation(id:number):void{
