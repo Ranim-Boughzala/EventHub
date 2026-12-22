@@ -1,0 +1,26 @@
+.page-introuvable {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.page-introuvable h2 {
+    margin: 10px 0;
+}
+
+.page-introuvable p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.page-introuvable a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.page-introuvable a:hover {
+    background-color: #1d4ed8;
+}

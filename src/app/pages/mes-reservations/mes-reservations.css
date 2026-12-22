@@ -1,0 +1,30 @@
+.mesReservations {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.carte-res {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    background-color: white;
+}
+
+h2 {
+    color: #2563eb;
+}
+
+button {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #b91c1c;
+}

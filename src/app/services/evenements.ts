@@ -1,4 +1,4 @@
-import { Service, Injectable, signal } from '@angular/core';
+import {Injectable, signal } from '@angular/core';
 import {Evenement}from '../modeles/evenement';
 import {evenements}from '../donnees/evenements';
 

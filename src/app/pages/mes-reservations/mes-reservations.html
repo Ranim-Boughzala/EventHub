@@ -1,1 +1,21 @@
-<p>mes-reservations works!</p>
+<section class="mesReservations">
+    <h1>Mes réservations</h1>
+    @if(mesReservations.length>0){ @for(reservation of mesReservations; track reservation.id){ @if(trouverEvenement(reservation.evenementId); as evenement){
+    <div class="carte-res">
+        <h2>{{evenement.titre}}</h2>
+        <p>
+            <strong>Date de l'événement:</strong> {{evenement.date | date:'dd/MM/yyyy HH:mm'}}
+        </p>
+        <p>
+            <strong>Nombre de places:</strong>{{reservation.nbPlaces}}
+        </p>
+        <p>
+            <strong>Date de réservation:</strong> {{reservation.dateReservation | date:'dd/MM/yyyy'}}
+        </p>
+        <button (click)="annuler(reservation.id)">Annuler</button>
+    </div>
+
+    } } }@else {
+    <p>Aucune réservation pour le moment</p>
+    }
+</section>

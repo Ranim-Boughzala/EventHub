@@ -53,7 +53,7 @@ reserver():void{
  
   //récupération des données de la réservation
   const reservation={
-    id:this.reservationService.reservations().length+1; //récupérer le numéro de la réservation
+    id:this.reservationService.reservations().length+1, //récupérer le numéro de la réservation
     evenementId:Number(this.id()),
     email:utilisateur.email,
     nbPlaces:this.formulaire.value.nbPlaces,

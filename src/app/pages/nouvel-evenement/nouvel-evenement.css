@@ -1,0 +1,70 @@
+.nouvel-evenement {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nouvel-evenement h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.nouvel-evenement form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nouvel-evenement label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.nouvel-evenement input,
+.nouvel-evenement textarea,
+.nouvel-evenement select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.nouvel-evenement textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.nouvel-evenement input:focus,
+.nouvel-evenement textarea:focus,
+.nouvel-evenement select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.nouvel-evenement small {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.nouvel-evenement button {
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #6691e7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.nouvel-evenement button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
