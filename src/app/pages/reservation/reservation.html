@@ -1,50 +1,79 @@
 <section class="reservation">
+
     <h1>Réserver un événement</h1>
     <p>Remplissez le formulaire pour confirmer votre participation.</p>
+
+    @if (confirmation) {
+
+    <div class="confirmation">
+        <h2>Réservation confirmée !</h2>
+        <p>Votre réservation a été enregistrée avec succès.</p>
+        <a routerLink="/mes-reservations">
+          Consulter mes réservations
+        </a>
+    </div>
+
+    } @else if (formulaire) {
+
     <form [formGroup]="formulaire" (ngSubmit)="reserver()">
 
+        <!-- Nom complet -->
         <div class="champ">
-            <label for="nom"> Nom complet</label>
-            <input type="text" id="nom" formControlName="nom"> @if(formulaire.controls['nom'].invalid && formulaire.controls['nom'].touched){ @if (formulaire.controls['nom'].hasError('nomIncomplet')) {
-            <p class="erreur">Le nom doit contenir au moins deyx mots.</p>
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" formControlName="nom" placeholder="Exemple : Ranim Boughzala"> @if (formulaire.controls['nom'].invalid && formulaire.controls['nom'].touched) { @if (formulaire.controls['nom'].hasError('required')) {
+            <p class="erreur">Le nom est obligatoire.</p>
+            } @if (formulaire.controls['nom'].hasError('nomIncomplet')) {
+            <p class="erreur">Le nom doit contenir au moins deux mots.</p>
             } }
         </div>
 
+        <!-- Téléphone -->
         <div class="champ">
-            <label for="">Téléphone</label>
-            <input type="tel" id="tel" formControlName="telephone" placeholder="Exemple:12345678"> @if(formulaire.controls['telephone'].invalid && formulaire.controls['telephone'].touched){ @if(formulaire.controls['telephone'].hasError('required')){
-            <p class="erreur">Le téléphone est obligatoire</p>
-            } @if(formulaire.controls['telephone'].hasError('pattern')){
+            <label for="tel">Téléphone</label>
+            <input type="tel" id="tel" formControlName="telephone" placeholder="Exemple : 12345678"> @if (formulaire.controls['telephone'].invalid && formulaire.controls['telephone'].touched) { @if (formulaire.controls['telephone'].hasError('required'))
+            {
+            <p class="erreur">Le téléphone est obligatoire.</p>
+            } @if (formulaire.controls['telephone'].hasError('pattern')) {
             <p class="erreur">Le téléphone doit contenir exactement 8 chiffres.</p>
             } }
         </div>
 
+        <!-- Nombre de places -->
         <div class="champ">
-            <label for="">Nombre de places</label>
-            <input type="number" id="nbPlaces" min="1" max="4" formControlName="nbPlaces"> @if(formulaire.controls['nbPlaces'].invalid && formulaire.controls['nbPlaces'].touched){ @if (formulaire.controls['nbPlaces'].hasError('required')) {
+            <label for="nbPlaces">Nombre de places</label>
+            <input type="number" id="nbPlaces" min="1" max="4" formControlName="nbPlaces"> @if (formulaire.controls['nbPlaces'].invalid && formulaire.controls['nbPlaces'].touched) { @if (formulaire.controls['nbPlaces'].hasError('required')) {
             <p class="erreur">Le nombre de places est obligatoire.</p>
-            } @if(formulaire.controls['nbPlaces'].hasError('min')||formulaire.controls['nbPlaces'].hasError('max')){
+            } @if (formulaire.controls['nbPlaces'].hasError('min') || formulaire.controls['nbPlaces'].hasError('max')) {
             <p class="erreur">Choisissez entre 1 et 4 places.</p>
-            } @if(formulaire.controls['nbPlaces'].hasError('placesInsuffisantes')){
+            } @if (formulaire.controls['nbPlaces'].hasError('placesInsuffisantes')) {
             <p class="erreur">Le nombre de places demandé dépasse les places disponibles.</p>
             } }
         </div>
 
+        <!-- Règlement -->
         <div class="champ">
-            <input type="checkbox" formControlName="reglement">
-            <label for="">J'accepte le réglement de l'événement.</label> @if(formulaire.controls['reglement'].invalid && formulaire.controls['reglement'].touched){
-            <p class="erreur">Vous devez accepter le réglement.</p>
+            <div class="reglement">
+                <input type="checkbox" id="reglement" formControlName="reglement">
+                <label for="reglement">J'accepte le règlement de l'événement.</label>
+            </div>
+
+            @if (formulaire.controls['reglement'].invalid && formulaire.controls['reglement'].touched) {
+            <p class="erreur">Vous devez accepter le règlement.</p>
             }
         </div>
-        <button type="submit">Confirmer la réservation</button>
+
+        <button type="submit">
+          Confirmer la réservation
+        </button>
+
     </form>
-    @if(confirmation){
-    <div class="confirmation">
-        <h2>Réservation confirmée !</h2>
-        <p>Votre réservation a été enregistré avec succès.</p>
-        <a routerLink="/mes-reservation">Consulter mes réservations</a>
-    </div>
-    } @if(erreur){
-    <p class="erreur">{{erreur}}</p>
+
+    } @else {
+
+    <p class="erreur">Événement introuvable ou formulaire non disponible.</p>
+
+    } @if (erreur) {
+    <p class="erreur">{{ erreur }}</p>
     }
+
 </section>

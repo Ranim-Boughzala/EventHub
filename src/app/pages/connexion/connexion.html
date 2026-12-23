@@ -1,1 +1,27 @@
-<p>connexion works!</p>
+<section class="page-connexion">
+
+    <h1>Connexion</h1>
+    <p>Connectez-vous à votre compte EventHub</p>
+
+    <form [formGroup]="formulaire" (ngSubmit)="connecter()">
+
+        <label for="email">Adresse email</label>
+        <input id="email" type="email" formControlName="email" placeholder="exemple@email.com"> @if (formulaire.controls.email.touched) { @if (formulaire.controls.email.hasError('required')) {
+        <small>L'email est obligatoire.</small> } @if (formulaire.controls.email.hasError('email')) {
+        <small>Format d'email invalide.</small> } }
+
+        <label for="mdp">Mot de passe</label>
+        <input id="mdp" type="password" formControlName="mdp" placeholder="Votre mot de passe"> @if (formulaire.controls.mdp.touched && formulaire.controls.mdp.hasError('required')) {
+        <small>Le mot de passe est obligatoire.</small> } @if (erreur) {
+        <p class="erreur">
+            Email ou mot de passe incorrect.
+        </p>
+        }
+
+        <button type="submit" [disabled]="formulaire.invalid">
+            Se connecter
+        </button>
+
+    </form>
+
+</section>

@@ -1,8 +1,7 @@
 import { Component,inject,computed } from '@angular/core';
-import {RouterLink} from '@angular/router';
+import {RouterLink, Router} from '@angular/router';
 import {Session} from "../../services/session";
 import { Reservations } from '../../services/reservations';
-
 @Component({
   imports: [RouterLink],
   selector: 'app-en-tete',
@@ -12,6 +11,7 @@ import { Reservations } from '../../services/reservations';
 export class EnTete {
   private session=inject(Session);
   user=this.session.user;
+  private router=inject(Router);
  
   private reservationService = inject(Reservations);
   nombreReservations = computed(() =>
@@ -19,5 +19,6 @@ export class EnTete {
   
   deconnecter():void{
     this.session.SeDeconnecter();
+    this.router.navigate(['/connexion']);
   }
 }

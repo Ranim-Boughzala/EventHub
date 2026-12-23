@@ -29,11 +29,13 @@ export class Reservation implements OnInit {
     const evenement = this.evenement.trouver(Number(this.id()));
 
     if (!evenement) {
+      console.log('Événement introuvable !');
       return;
     }
 
     this.placesRestantes =
       evenement.capacite - evenement.placesReservees;
+      console.log('Places restantes :', this.placesRestantes);
   this.formulaire=new FormGroup({
     nom: new FormControl(this.session.user()?.nom??'',[Validators.required,nomCompletValidator]),
     telephone: new FormControl('',[Validators.required,Validators.pattern(/^[0-9]{8}$/)])  ,

@@ -1,0 +1,78 @@
+.page-connexion {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.page-connexion h1 {
+    text-align: center;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.page-connexion p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.page-connexion form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.page-connexion label {
+    font-weight: 600;
+    color: #333;
+}
+
+.page-connexion input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.page-connexion input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.page-connexion small {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.page-connexion .erreur {
+    color: #dc2626;
+    background-color: #fee2e2;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.page-connexion button {
+    margin-top: 12px;
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.page-connexion button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.page-connexion button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}

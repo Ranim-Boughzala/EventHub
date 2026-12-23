@@ -1,6 +1,6 @@
 import {AbstractControl,ValidationErrors,ValidatorFn}from '@angular/forms';
 export const nomCompletValidator:ValidatorFn=(control:AbstractControl)=>{
-    const nom=control.value?.trime();
+    const nom=control.value?.trim();
     if(!nom){
         return null;
     }
