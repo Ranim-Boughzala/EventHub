@@ -68,3 +68,25 @@
     cursor: not-allowed;
     opacity: 0.7;
 }
+
+@media (max-width: 480px) {
+    .nouvel-evenement {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 20px auto;
+        padding: 15px;
+    }
+    .nouvel-evenement h1 {
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+    .nouvel-evenement input,
+    .nouvel-evenement textarea,
+    .nouvel-evenement select {
+        font-size: 14px;
+    }
+    .nouvel-evenement button {
+        width: 100%;
+        padding: 12px;
+    }
+}

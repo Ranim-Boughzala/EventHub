@@ -1,5 +1,7 @@
 .pageEvent {
     width: 1200px;
+    max-width: 1200px;
+    box-sizing: border-box;
     margin: 0 auto;
     padding: 40px 20px;
 }
@@ -21,6 +23,8 @@
 
 .listeEvent {
     display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .lien-desactive {
@@ -44,8 +48,41 @@
     border: 1px solid gray;
     border-radius: 5px;
     font-size: 14px;
+    min-width: 0;
 }
 
 .filtres input {
     width: 60%;
+}
+
+@media (max-width: 768px) {
+    .pageEvent {
+        padding: 30px 15px;
+    }
+    .listeEvent {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pageEvent h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .pageEvent {
+        padding: 20px 12px;
+    }
+    .pageEvent h1 {
+        font-size: 24px;
+    }
+    .listeEvent {
+        grid-template-columns: 1fr;
+    }
+    .filtres {
+        flex-direction: column;
+    }
+    .filtres input,
+    .filtres select {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }

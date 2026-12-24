@@ -1,5 +1,7 @@
 .reservation {
+    width: 100%;
     max-width: 600px;
+    box-sizing: border-box;
     margin: 30px auto;
     padding: 25px;
     background-color: white;
@@ -78,4 +80,20 @@ button {
     border-radius: 5px;
     text-decoration: none;
     margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+    .reservation {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    .reservation h1 {
+        font-size: 23px;
+    }
+    .confirmation {
+        padding: 15px;
+    }
+    .confirmation a {
+        display: block;
+    }
 }

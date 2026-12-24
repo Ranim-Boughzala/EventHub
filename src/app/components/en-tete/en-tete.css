@@ -35,3 +35,33 @@ button {
     border-radius: 5px;
     cursor: pointer;
 }
+
+@media (max-width: 768px) {
+    .enTete {
+        padding: 15px 20px;
+    }
+    nav {
+        gap: 12px;
+    }
+    .logo {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 600px) {
+    .enTete {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    nav a {
+        font-size: 14px;
+    }
+    button {
+        font-size: 14px;
+    }
+}

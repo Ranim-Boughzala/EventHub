@@ -24,3 +24,18 @@
 .page-introuvable a:hover {
     background-color: #1d4ed8;
 }
+
+@media (max-width: 480px) {
+    .page-introuvable {
+        padding: 50px 15px;
+    }
+    .page-introuvable h2 {
+        font-size: 22px;
+    }
+    .page-introuvable p {
+        font-size: 14px;
+    }
+    .page-introuvable a {
+        padding: 10px 15px;
+    }
+}

@@ -76,3 +76,18 @@
     background-color: #9ca3af;
     cursor: not-allowed;
 }
+
+@media (max-width: 480px) {
+    .page-connexion {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 25px auto;
+        padding: 20px 15px;
+    }
+    .page-connexion h1 {
+        font-size: 23px;
+    }
+    .page-connexion button {
+        padding: 12px;
+    }
+}

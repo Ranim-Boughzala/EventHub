@@ -1,5 +1,7 @@
 .badge {
     padding: 5px 12px;
+    display: inline-block;
+    white-space: nowrap;
     border-radius: 20px;
     font-size: 12px;
     font-weight: bold;

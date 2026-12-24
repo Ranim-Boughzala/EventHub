@@ -1,7 +1,9 @@
 .mesReservations {
+    width: 100%;
     max-width: 800px;
     margin: 30px auto;
     padding: 20px;
+    box-sizing: border-box;
 }
 
 .carte-res {
@@ -10,6 +12,7 @@
     padding: 20px;
     margin-bottom: 15px;
     background-color: white;
+    overflow-wrap: anywhere;
 }
 
 h2 {

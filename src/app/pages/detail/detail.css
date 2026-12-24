@@ -1,5 +1,7 @@
 .detail {
+    width: 100%;
     max-width: 700px;
+    box-sizing: border-box;
     margin: 30px auto;
     padding: 20px;
     background: #fff;
@@ -17,10 +19,25 @@ p {
 }
 
 a {
+    display: inline-block;
     background: #6691e7;
     color: white;
     border: none;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .detail {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    .detail h1 {
+        font-size: 23px;
+    }
+    .detail a {
+        display: block;
+        text-align: center;
+    }
 }
