@@ -1,59 +1,48 @@
-# Eventhub
+# EventHub
+Application Angular 22 de gestion et de réservation des événements des clubs étudiants.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
-
-## Development server
-
-To start a local development server, run:
-
+## Création du projet
+Projet généré avec Angular CLI 22 :
 ```bash
-ng serve
+ng new eventhub --standalone --routing --style=css
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+## Lancement
 ```bash
-ng generate component component-name
+npm install         # à faire une fois 
+ng serve --open     # ouvre http://localhost:4200
+ng build            # compile le projet
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Comptes de démonstration
+| Identifiant | Mot de passe | Rôle |
+| etudiant@iset.tn | etudiant123 | Étudiant |
+| club@iset.tn | club123 | Organisateur |
 
-```bash
-ng generate --help
-```
+## Exigences réalisées
+| Code | Exigence | État |
+| EF-01 | Structure générale | Réalisé |
+| EF-02 | Liste des événements | Réalisé |
+| EF-03 | Recherche, filtres et tri | Réalisé |
+| EF-04 | Détail d'un événement | Réalisé |
+| EF-05 | Connexion et guards | Réalisé |
+| EF-06 | Réservation | Réalisé |
+| EF-07 | Mes réservations | Réalisé |
+| EF-08 | Création d'un événement | Réalisé |
+| EF-09 | Page 404 | Réalisé |
 
-## Building
+## Bonus
+Aucun pour le moment.
 
-To build the project run:
+## Difficultés rencontrées
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Captures d'écran
+![Connexion](docs/connexion.png)
+![Liste](docs/liste.png)
+![Détail](docs/detail.png)
+![Réservation](docs/reservation.png)
+![RéservationConfirmée](docs/reservationConfirmee.png)
+![MesRéservations](docs/Mes-reservations.png)
+![Création](docs/creation.png)
+![CréationRéussite](docs/creationReussite.png)
+![Introuvable](docs/introuvable.png)
