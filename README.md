@@ -32,7 +32,7 @@ ng build            # compile le projet
 | EF-09 | Page 404 | Réalisé |
 
 ## Bonus
-Aucun pour le moment.
+EF-10|Interface responsive
 
 ## Difficultés rencontrées
 
