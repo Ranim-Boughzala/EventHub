@@ -42,7 +42,7 @@ Aucun pour le moment.
 ![Détail](docs/detail.png)
 ![Réservation](docs/reservation.png)
 ![RéservationConfirmée](docs/reservationConfirmee.png)
-![MesRéservations](docs/Mes-reservations.png)
+![MesRéservations](docs/mes-reservations.png)
 ![Création](docs/creation.png)
 ![CréationRéussite](docs/creationReussite.png)
 ![Introuvable](docs/introuvable.png)
